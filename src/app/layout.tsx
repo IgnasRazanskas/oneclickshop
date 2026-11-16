@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "One Click Shop",
-  description: "Create your own shop and sell digital downloads, with zero commission.",
+  description:
+    "Create your own shop and sell digital downloads, with zero commission.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

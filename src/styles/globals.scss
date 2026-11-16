@@ -18,12 +18,22 @@ h6 {
   font-weight: 700;
 }
 
-h1 { font-size: var(--text-3xl); }
-h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); }
-h4 { font-size: var(--text-lg); }
+h1 {
+  font-size: var(--text-3xl);
+}
+h2 {
+  font-size: var(--text-2xl);
+}
+h3 {
+  font-size: var(--text-xl);
+}
+h4 {
+  font-size: var(--text-lg);
+}
 h5,
-h6 { font-size: var(--text-md); }
+h6 {
+  font-size: var(--text-md);
+}
 
 a {
   color: var(--color-primary);
