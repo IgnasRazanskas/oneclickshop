@@ -1,7 +1,9 @@
+import styles from "./page.module.scss";
+
 export default function Home() {
   return (
-    <main>
-      <h1>One Click Shop</h1>
+    <main className={styles.main}>
+      <h1 className={styles.title}>One Click Shop</h1>
     </main>
   );
 }
