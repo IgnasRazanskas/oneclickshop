@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# One Click Shop
 
-## Getting Started
+One Click Shop lets anyone create an online shop and sell digital products. Payments go directly to the seller, and the platform takes no commission.
 
-First, run the development server:
+This is a portfolio project and is still in development.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![CI](https://github.com/IgnasRazanskas/oneclickshop/actions/workflows/ci.yml/badge.svg)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Demo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Live demo: coming soon.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Screenshots
 
-## Learn More
+Coming soon.
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [ ] Accounts
+- [ ] Shops
+- [ ] Digital products
+- [ ] Stripe checkout
+- [ ] Secure download links
+- [ ] Premium subdomains
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech stack
 
-## Deploy on Vercel
+- SCSS modules: scoped styles and full control over CSS.
+- Jest + React Testing Library: test and check behavior the way users experience.
+- Next.js (App Router): server-side rendering makes public shop pages fast and indexable by search engines, and routing and server code live in one project.
+- TypeScript: catches type errors before the code runs, and makes refactoring safer.
+- React: component based UI and biggest selection of libraries.
+- ESLint and Prettier: keep the code consistent and catch problems early.
+- GitHub Actions: runs all checks on every push and pull request, so problems are caught before they are merged.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Getting started
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Requires Node 24 (see `.nvmrc`)
+
+1. `git clone https://github.com/IgnasRazanskas/oneclickshop`
+2. `cd oneclickshop`
+3. `npm ci`
+4. `npm run dev`
+5. Open [http://localhost:3000](http://localhost:3000)
+
+## Scripts
+
+| Script         | Description                                      |
+| -------------- | ------------------------------------------------ |
+| `dev`          | Run app in development mode.                     |
+| `build`        | Build Next.js app.                               |
+| `start`        | Start the built version.                         |
+| `lint`         | Check code with ESLint (fails on any warning).   |
+| `lint:fix`     | Fix found lint issue.                            |
+| `format`       | Run formatting through project.                  |
+| `format:check` | Check that all files are formatted (used in CI). |
+| `typecheck`    | Check TypeScript types.                          |
+| `test`         | Run tests.                                       |
+| `test:watch`   | Run tests and rerun them when files change.      |
+
+## Project structure
+
+- `src/app`: Application pages and components.
+- `src/styles`: Sass styling.
+
+## Technical decisions
+
+- Design tokens as CSS custom properties: dark mode only redefines values, with a possibility to implement individual shop theme customizations for users.
+- Mobile-first styles: base styles target small screens first; breakpoint mixins add styles for wider screens.
+- Accessible colors: every text and background pair meets WCAG AA contrast (4.5:1) in light and dark mode.
+- Sass variables only for breakpoints, because `var()` does not work in media queries.
+- Prettier with default settings, so the code style matches what most teams use and needs no configuration.
+- CI runs the fastest check first, `npm ci` installs only `package-lock.json` dependencies, read only permissions for the workflow for security.
+- LF line endings enforced by `.gitattributes`.
+
+## Roadmap
+
+- Premium subdomains
+- Stripe Connect
+- Custom domains
+- Caching public shop pages
+
+## License
+
+MIT, see [LICENSE](LICENSE)
