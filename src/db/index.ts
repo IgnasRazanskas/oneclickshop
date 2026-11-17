@@ -6,7 +6,12 @@ const globalForDb = globalThis as unknown as {
   db: ReturnType<typeof drizzle> | undefined;
 };
 
-export const db = globalForDb.db ?? drizzle(env.DATABASE_URL);
+export const db =
+  globalForDb.db ??
+  drizzle({
+    connection: env.DATABASE_URL,
+    casing: "snake_case",
+  });
 
 if (process.env.NODE_ENV !== "production") {
   globalForDb.db = db;
