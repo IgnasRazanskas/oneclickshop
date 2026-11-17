@@ -32,16 +32,21 @@ Coming soon.
 - React: component based UI and biggest selection of libraries.
 - ESLint and Prettier: keep the code consistent and catch problems early.
 - GitHub Actions: runs all checks on every push and pull request, so problems are caught before they are merged.
+- PostgreSQL (in docker): relational database, docker gives everyone the same version with one command.
+- Drizzle ORM: type safe queries, migrations as SQL files
+- ZOD: validating environemnt variable at startup
 
 ## Getting started
 
-Requires Node 24 (see `.nvmrc`)
+Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 
 1. `git clone https://github.com/IgnasRazanskas/oneclickshop`
 2. `cd oneclickshop`
 3. `npm ci`
-4. `npm run dev`
-5. Open [http://localhost:3000](http://localhost:3000)
+4. Copy the environment file: `cp .env.example .env.local`
+5. `npm run db:up`
+6. `npm run dev`
+7. Open [http://localhost:3000](http://localhost:3000)
 
 ## Scripts
 
@@ -57,6 +62,11 @@ Requires Node 24 (see `.nvmrc`)
 | `typecheck`    | Check TypeScript types.                          |
 | `test`         | Run tests.                                       |
 | `test:watch`   | Run tests and rerun them when files change.      |
+| `db:up`        | Start PostgreSQL container.                      |
+| `db:down`      | Stop the container (data is kept).               |
+| `db:generate`  | Create a migration from schema changes.          |
+| `db:migrate`   | Apply pending migrations.                        |
+| `db:studio`    | Open Drizzle Studio to browse the database.      |
 
 ## Project structure
 
@@ -72,6 +82,8 @@ Requires Node 24 (see `.nvmrc`)
 - Prettier with default settings, so the code style matches what most teams use and needs no configuration.
 - CI runs the fastest check first, `npm ci` installs only `package-lock.json` dependencies, read only permissions for the workflow for security.
 - LF line endings enforced by `.gitattributes`.
+- Database design and decisions: see `docs/data-model.md.`
+  -Environment variables are validated with Zod at startup, so a missing or invalid variable fails immediately with a clear error.
 
 ## Roadmap
 
