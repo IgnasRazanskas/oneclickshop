@@ -1,6 +1,10 @@
 @use "reset";
 @use "tokens";
 
+:root {
+  color-scheme: light dark;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: var(--text-md);
