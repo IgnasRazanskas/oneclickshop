@@ -39,28 +39,30 @@ export default function SignInForm() {
           {error}
         </p>
       )}
-      <label id="email-label" htmlFor="email">
-        Email
-      </label>
-      <input
-        id="email"
-        type="email"
-        autoComplete="email"
-        name="email"
-        required
-      />
-      <label id="password-label" htmlFor="password">
-        Password
-      </label>
-      <input
-        id="password"
-        type="password"
-        minLength={8}
-        autoComplete="current-password"
-        name="password"
-        required
-      />
-      <button type="submit" disabled={pending}>
+      <div className={styles.field}>
+        <label htmlFor="email">Email</label>
+        <input
+          className={styles.input}
+          id="email"
+          type="email"
+          autoComplete="email"
+          name="email"
+          required
+        />
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="password">Password</label>
+        <input
+          className={styles.input}
+          id="password"
+          type="password"
+          minLength={8}
+          autoComplete="current-password"
+          name="password"
+          required
+        />
+      </div>
+      <button className={styles.button} type="submit" disabled={pending}>
         {pending ? "Signing In..." : "Sign In"}
       </button>
     </form>

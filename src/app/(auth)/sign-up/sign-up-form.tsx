@@ -41,40 +41,43 @@ export default function SignUpForm() {
         </p>
       )}
 
-      <label id="name-label" htmlFor="name">
-        Name
-      </label>
-      <input
-        id="name"
-        type="text"
-        placeholder="Name"
-        autoComplete="name"
-        name="name"
-        required
-      />
-      <label id="email-label" htmlFor="email">
-        Email
-      </label>
-      <input
-        id="email"
-        type="email"
-        placeholder="you@example.com"
-        autoComplete="email"
-        name="email"
-        required
-      />
-      <label id="password-label" htmlFor="password">
-        Password
-      </label>
-      <input
-        id="password"
-        type="password"
-        minLength={8}
-        autoComplete="new-password"
-        name="password"
-        required
-      />
-      <button type="submit" disabled={pending}>
+      <div className={styles.field}>
+        <label htmlFor="name">Name</label>
+        <input
+          className={styles.input}
+          id="name"
+          type="text"
+          placeholder="Name"
+          autoComplete="name"
+          name="name"
+          required
+        />
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="email">Email</label>
+        <input
+          className={styles.input}
+          id="email"
+          type="email"
+          placeholder="you@example.com"
+          autoComplete="email"
+          name="email"
+          required
+        />
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="password">Password</label>
+        <input
+          className={styles.input}
+          id="password"
+          type="password"
+          minLength={8}
+          autoComplete="new-password"
+          name="password"
+          required
+        />
+      </div>
+      <button className={styles.button} type="submit" disabled={pending}>
         {pending ? "Signing Up..." : "Sign Up"}
       </button>
     </form>
