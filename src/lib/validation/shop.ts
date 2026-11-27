@@ -13,6 +13,8 @@ const RESERVED_SLUGS: string[] = [
 
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+export const FREE_SHOP_LIMIT = 3;
+
 export const shopSchema = z.object({
   name: z
     .string()
