@@ -16,7 +16,7 @@ Coming soon.
 
 ## Features
 
-- [ ] Accounts
+- [x] Accounts
 - [ ] Shops
 - [ ] Digital products
 - [ ] Stripe checkout
@@ -25,16 +25,17 @@ Coming soon.
 
 ## Tech stack
 
-- SCSS modules: scoped styles and full control over CSS.
-- Jest + React Testing Library: test and check behavior the way users experience.
 - Next.js (App Router): server-side rendering makes public shop pages fast and indexable by search engines, and routing and server code live in one project.
-- TypeScript: catches type errors before the code runs, and makes refactoring safer.
 - React: component based UI and biggest selection of libraries.
+- TypeScript: catches type errors before the code runs, and makes refactoring safer.
+- SCSS modules: scoped styles and full control over CSS.
+- PostgreSQL (in Docker): relational database, Docker gives everyone the same version with one command.
+- Drizzle ORM: type safe queries, migrations as SQL files
+- Better Auth: email/password authentication with database sessions stored in Postgres, no auth code written from scratch.
+- Zod: validates environment variable at startup
+- Jest + React Testing Library: test and check behavior the way users experience.
 - ESLint and Prettier: keep the code consistent and catch problems early.
 - GitHub Actions: runs all checks on every push and pull request, so problems are caught before they are merged.
-- PostgreSQL (in docker): relational database, docker gives everyone the same version with one command.
-- Drizzle ORM: type safe queries, migrations as SQL files
-- ZOD: validating environemnt variable at startup
 
 ## Getting started
 
@@ -44,9 +45,11 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 2. `cd oneclickshop`
 3. `npm ci`
 4. Copy the environment file: `cp .env.example .env.local`
-5. `npm run db:up`
-6. `npm run dev`
-7. Open [http://localhost:3000](http://localhost:3000)
+5. Generate a secret with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` and paste it as `BETTER_AUTH_SECRET` in `.env.local`
+6. `npm run db:up`
+7. `npm run db:migrate`
+8. `npm run dev`
+9. Open [http://localhost:3000](http://localhost:3000)
 
 ## Scripts
 
@@ -56,8 +59,8 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 | `build`        | Build Next.js app.                               |
 | `start`        | Start the built version.                         |
 | `lint`         | Check code with ESLint (fails on any warning).   |
-| `lint:fix`     | Fix found lint issue.                            |
-| `format`       | Run formatting through project.                  |
+| `lint:fix`     | Fix lint issue automatically.                    |
+| `format`       | Format all files with Prettier.                  |
 | `format:check` | Check that all files are formatted (used in CI). |
 | `typecheck`    | Check TypeScript types.                          |
 | `test`         | Run tests.                                       |
@@ -72,6 +75,10 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 
 - `src/app`: Application pages and components.
 - `src/styles`: Sass styling.
+- `src/db`: Database schemas and connection.
+- `src/lib`: Auth configuration (server and client).
+- `drizzle/`: Database migrations.
+- `docs/`: Design docs (data model).
 
 ## Technical decisions
 
@@ -82,8 +89,10 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 - Prettier with default settings, so the code style matches what most teams use and needs no configuration.
 - CI runs the fastest check first, `npm ci` installs only `package-lock.json` dependencies, read only permissions for the workflow for security.
 - LF line endings enforced by `.gitattributes`.
-- Database design and decisions: see `docs/data-model.md.`
-  -Environment variables are validated with Zod at startup, so a missing or invalid variable fails immediately with a clear error.
+- Database design and decisions: see [docs/data-model.md](docs/data-model.md)
+- Environment variables are validated with Zod at startup, so a missing or invalid variable fails immediately with a clear error.
+- User's plan can't be set during sign-up (`input: false`), so it can only be changed by the server.
+- Pages check the session on the server, so a logged out user is redirected before anything is rendered.
 
 ## Roadmap
 
