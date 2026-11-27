@@ -1,12 +1,13 @@
 "use server";
 
-import { count, eq } from "drizzle-orm";
+import { and, count, eq } from "drizzle-orm";
 import { shop, user } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
 import { requireSession } from "@/lib/session";
 import { FREE_SHOP_LIMIT, ShopInput, shopSchema } from "@/lib/validation/shop";
+import { z } from "zod";
 
 export async function createShop(input: ShopInput) {
   const session = await requireSession();
@@ -49,4 +50,25 @@ export async function createShop(input: ShopInput) {
 
   revalidatePath("/dashboard");
   redirect("/dashboard");
+}
+
+export async function deleteShop(shopId: string) {
+  const session = await requireSession();
+
+  const parsedShopId = z.uuid().safeParse(shopId);
+
+  if (parsedShopId.error) return { error: "Invalid shop id" };
+
+  const result = await db
+    .delete(shop)
+    .where(
+      and(eq(shop.ownerId, session.user.id), eq(shop.id, parsedShopId.data)),
+    )
+    .returning({ id: shop.id });
+
+  if (result.length === 0) {
+    return { error: "Shop does not exist" };
+  }
+
+  revalidatePath("/dashboard");
 }
