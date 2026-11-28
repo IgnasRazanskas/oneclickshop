@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "@/app/(auth)/auth.module.scss";
+import formStyles from "@/styles/form.module.scss";
 import { createShop } from "../actions";
 
 export default function CreateShopForm() {
@@ -30,17 +30,17 @@ export default function CreateShopForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={formStyles.form}>
       {error && (
-        <p role="alert" className={styles.error}>
+        <p role="alert" className={formStyles.error}>
           {error}
         </p>
       )}
 
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="name">Name</label>
         <input
-          className={styles.input}
+          className={formStyles.input}
           id="name"
           type="text"
           maxLength={60}
@@ -48,10 +48,10 @@ export default function CreateShopForm() {
           required
         />
       </div>
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="slug">Slug</label>
         <input
-          className={styles.input}
+          className={formStyles.input}
           id="slug"
           type="text"
           minLength={3}
@@ -63,16 +63,16 @@ export default function CreateShopForm() {
         />
         <p id="slug-hint">Your shop will be at /s/your-slug</p>
       </div>
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="description">Description</label>
         <textarea
-          className={styles.input}
+          className={formStyles.input}
           id="description"
           maxLength={500}
           name="description"
         />
       </div>
-      <button className={styles.button} type="submit" disabled={pending}>
+      <button className={formStyles.button} type="submit" disabled={pending}>
         {pending ? "Creating shop..." : "Create shop"}
       </button>
     </form>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import styles from "@/app/(auth)/auth.module.scss";
+import formStyles from "@/styles/form.module.scss";
 
 export default function SignUpForm() {
   const router = useRouter();
@@ -34,17 +34,17 @@ export default function SignUpForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={formStyles.form}>
       {error && (
-        <p role="alert" className={styles.error}>
+        <p role="alert" className={formStyles.error}>
           {error}
         </p>
       )}
 
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="name">Name</label>
         <input
-          className={styles.input}
+          className={formStyles.input}
           id="name"
           type="text"
           placeholder="Name"
@@ -53,10 +53,10 @@ export default function SignUpForm() {
           required
         />
       </div>
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="email">Email</label>
         <input
-          className={styles.input}
+          className={formStyles.input}
           id="email"
           type="email"
           placeholder="you@example.com"
@@ -65,10 +65,10 @@ export default function SignUpForm() {
           required
         />
       </div>
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="password">Password</label>
         <input
-          className={styles.input}
+          className={formStyles.input}
           id="password"
           type="password"
           minLength={8}
@@ -77,7 +77,7 @@ export default function SignUpForm() {
           required
         />
       </div>
-      <button className={styles.button} type="submit" disabled={pending}>
+      <button className={formStyles.button} type="submit" disabled={pending}>
         {pending ? "Signing Up..." : "Sign Up"}
       </button>
     </form>
