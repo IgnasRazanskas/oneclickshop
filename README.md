@@ -17,7 +17,7 @@ Coming soon.
 ## Features
 
 - [x] Accounts
-- [ ] Shops
+- [x] Shops
 - [ ] Digital products
 - [ ] Stripe checkout
 - [ ] Secure download links
@@ -32,7 +32,7 @@ Coming soon.
 - PostgreSQL (in Docker): relational database, Docker gives everyone the same version with one command.
 - Drizzle ORM: type safe queries, migrations as SQL files
 - Better Auth: email/password authentication with database sessions stored in Postgres, no auth code written from scratch.
-- Zod: validates environment variable at startup
+- Zod: validates environment variables at startup and all server action input.
 - Jest + React Testing Library: test and check behavior the way users experience.
 - ESLint and Prettier: keep the code consistent and catch problems early.
 - GitHub Actions: runs all checks on every push and pull request, so problems are caught before they are merged.
@@ -59,7 +59,7 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 | `build`        | Build Next.js app.                               |
 | `start`        | Start the built version.                         |
 | `lint`         | Check code with ESLint (fails on any warning).   |
-| `lint:fix`     | Fix lint issue automatically.                    |
+| `lint:fix`     | Fix lint issues automatically.                   |
 | `format`       | Format all files with Prettier.                  |
 | `format:check` | Check that all files are formatted (used in CI). |
 | `typecheck`    | Check TypeScript types.                          |
@@ -76,7 +76,7 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 - `src/app`: Application pages and components.
 - `src/styles`: Sass styling.
 - `src/db`: Database schemas and connection.
-- `src/lib`: Auth configuration (server and client).
+- `src/lib`: Auth, session helper, database queries and validation schemas.
 - `drizzle/`: Database migrations.
 - `docs/`: Design docs (data model).
 
@@ -93,6 +93,7 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 - Environment variables are validated with Zod at startup, so a missing or invalid variable fails immediately with a clear error.
 - User's plan can't be set during sign-up (`input: false`), so it can only be changed by the server.
 - Pages check the session on the server, so a logged out user is redirected before anything is rendered.
+- User can create multiple shops, plan limit is enforced on the server in a transaction that locks the user row `SELECT ... FOR UPDATE` so two parallel requests can't create more shops than allowed. Duplicate slugs are caught by the unique index `ON CONFLICT DO NOTHING`, not by checking first, so there is no race between the check and the insert. Deleting checks ownership in the same query so user can only delete shops they own. Server actions take user from session never from user input. Public shop page selects only public columns, `React.cache` shares one query between the metadata and the page.
 
 ## Roadmap
 
