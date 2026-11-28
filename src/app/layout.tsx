@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "One Click Shop",
+  title: { default: "One Click Shop", template: "%s | One Click Shop" },
   description:
     "Create your own shop and sell digital downloads, with zero commission.",
 };

@@ -2,6 +2,9 @@ import { requireSession } from "@/lib/session";
 import SignOutButton from "./sign-out-button";
 import { getUserShops } from "@/lib/shops";
 import ShopsList from "./shops-list";
+import { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const session = await requireSession();

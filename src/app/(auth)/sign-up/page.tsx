@@ -1,6 +1,9 @@
 import Link from "next/link";
 import styles from "@/app/(auth)/auth.module.scss";
 import SignUpForm from "./sign-up-form";
+import { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Sign Up" };
 
 export default function SignUpPage() {
   return (

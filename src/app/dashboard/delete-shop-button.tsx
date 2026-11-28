@@ -17,6 +17,7 @@ export default function DeleteShopButton({
     <button
       disabled={pending}
       type="button"
+      aria-label={`Delete ${shop.name}`}
       onClick={async () => {
         if (confirm(`Do you want to delete "${shop.name}"?`)) {
           setPending(true);
