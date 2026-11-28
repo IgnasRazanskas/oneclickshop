@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ShopListEntry } from "./shops-list";
 import { deleteShop } from "./shops/actions";
+import styles from "./dashboard.module.scss";
 
 export default function DeleteShopButton({
   shop,
@@ -15,6 +16,7 @@ export default function DeleteShopButton({
 
   return (
     <button
+      className={styles.dangerButton}
       disabled={pending}
       type="button"
       aria-label={`Delete ${shop.name}`}

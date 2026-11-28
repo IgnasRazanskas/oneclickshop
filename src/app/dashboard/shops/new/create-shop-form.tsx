@@ -61,7 +61,9 @@ export default function CreateShopForm() {
           aria-describedby="slug-hint"
           required
         />
-        <p id="slug-hint">Your shop will be at /s/your-slug</p>
+        <p id="slug-hint" className={formStyles.hint}>
+          Your shop will be at /s/your-slug
+        </p>
       </div>
       <div className={formStyles.field}>
         <label htmlFor="description">Description</label>
