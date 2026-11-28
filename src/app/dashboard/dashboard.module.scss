@@ -1,0 +1,180 @@
+@use "mixins" as *;
+
+.page {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+
+  @include up(md) {
+    padding-top: var(--space-12);
+  }
+}
+
+.narrow {
+  max-width: 28rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.meta {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.title {
+  margin-bottom: var(--space-6);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+}
+
+.count {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.limit {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.primaryLink {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 85%,
+      var(--color-text)
+    );
+  }
+}
+
+.alert {
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-danger);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.empty {
+  padding: var(--space-8) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.shop {
+  min-width: 0;
+}
+
+.shopName {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.shopUrl {
+  display: block;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.secondaryButton {
+  padding: var(--space-1) var(--space-3);
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-surface);
+  }
+}
+
+.dangerButton {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  background-color: transparent;
+  color: var(--color-danger);
+  border: 1px solid currentColor;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-danger) 8%, transparent);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

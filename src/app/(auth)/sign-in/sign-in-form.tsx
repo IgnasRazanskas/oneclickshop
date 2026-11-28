@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import styles from "@/app/(auth)/auth.module.scss";
+import formStyles from "@/styles/form.module.scss";
 import { authClient } from "@/lib/auth-client";
 
 export default function SignInForm() {
@@ -33,16 +33,16 @@ export default function SignInForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={formStyles.form}>
       {error && (
-        <p role="alert" className={styles.error}>
+        <p role="alert" className={formStyles.error}>
           {error}
         </p>
       )}
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="email">Email</label>
         <input
-          className={styles.input}
+          className={formStyles.input}
           id="email"
           type="email"
           autoComplete="email"
@@ -50,10 +50,10 @@ export default function SignInForm() {
           required
         />
       </div>
-      <div className={styles.field}>
+      <div className={formStyles.field}>
         <label htmlFor="password">Password</label>
         <input
-          className={styles.input}
+          className={formStyles.input}
           id="password"
           type="password"
           minLength={8}
@@ -62,7 +62,7 @@ export default function SignInForm() {
           required
         />
       </div>
-      <button className={styles.button} type="submit" disabled={pending}>
+      <button className={formStyles.button} type="submit" disabled={pending}>
         {pending ? "Signing In..." : "Sign In"}
       </button>
     </form>
