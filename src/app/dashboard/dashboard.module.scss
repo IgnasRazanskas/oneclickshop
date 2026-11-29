@@ -157,6 +157,11 @@
   &:hover {
     background-color: var(--color-surface);
   }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 
 .dangerButton {
@@ -177,4 +182,14 @@
     opacity: 0.6;
     cursor: not-allowed;
   }
+}
+
+.section {
+  margin-top: var(--space-12);
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
 }

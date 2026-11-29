@@ -18,7 +18,7 @@ Coming soon.
 
 - [x] Accounts
 - [x] Shops
-- [ ] Digital products
+- [x] Digital products
 - [ ] Stripe checkout
 - [ ] Secure download links
 - [ ] Premium subdomains
@@ -31,6 +31,7 @@ Coming soon.
 - SCSS modules: scoped styles and full control over CSS.
 - PostgreSQL (in Docker): relational database, Docker gives everyone the same version with one command.
 - Drizzle ORM: type safe queries, migrations as SQL files
+- Vercel Blob (private store): product files have no public URL and are only served after a check on the server.
 - Better Auth: email/password authentication with database sessions stored in Postgres, no auth code written from scratch.
 - Zod: validates environment variables at startup and all server action input.
 - Jest + React Testing Library: test and check behavior the way users experience.
@@ -46,10 +47,11 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 3. `npm ci`
 4. Copy the environment file: `cp .env.example .env.local`
 5. Generate a secret with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` and paste it as `BETTER_AUTH_SECRET` in `.env.local`
-6. `npm run db:up`
-7. `npm run db:migrate`
-8. `npm run dev`
-9. Open [http://localhost:3000](http://localhost:3000)
+6. Create a private Blob store in Vercel (Storage -> Blob) and paste its `BLOB_READ_WRITE_TOKEN` in `.env.local`
+7. `npm run db:up`
+8. `npm run db:migrate`
+9. `npm run dev`
+10. Open [http://localhost:3000](http://localhost:3000)
 
 ## Scripts
 
@@ -93,7 +95,14 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 - Environment variables are validated with Zod at startup, so a missing or invalid variable fails immediately with a clear error.
 - User's plan can't be set during sign-up (`input: false`), so it can only be changed by the server.
 - Pages check the session on the server, so a logged out user is redirected before anything is rendered.
-- User can create multiple shops, plan limit is enforced on the server in a transaction that locks the user row `SELECT ... FOR UPDATE` so two parallel requests can't create more shops than allowed. Duplicate slugs are caught by the unique index `ON CONFLICT DO NOTHING`, not by checking first, so there is no race between the check and the insert. Deleting checks ownership in the same query so user can only delete shops they own. Server actions take user from session never from user input. Public shop page selects only public columns, `React.cache` shares one query between the metadata and the page.
+- The free plan shop limit is enforced on the server in a transaction that locks the user row (`SELECT ... FOR UPDATE`), so two parallel requests can't create more shops than allowed.
+- Duplicate slugs are caught by the unique index (`ON CONFLICT DO NOTHING`), not by checking first, so there is no race between the check and the insert.
+- Deleting and updating check ownership in the same query, so users can only change their own shops and products.
+- Server actions take the user from the session, never from user input.
+- The public shop page selects only public columns, and `React.cache` shares one query between the metadata and the page.
+- Prices are stored as whole cents and parsed from text without floating point math.
+- Product files are uploaded to a private Blob store (max 4 MB because of the Vercel request size limit; larger files would be uploaded directly from the browser).
+- Products are archived instead of deleted, because orders reference them.
 
 ## Roadmap
 
