@@ -1,6 +1,6 @@
 # One Click Shop
 
-One Click Shop lets anyone create an online shop and sell digital products. Payments go directly to the seller, and the platform takes no commission.
+One Click Shop lets anyone create an online shop and sell digital products, with no commission taken by the platform.
 
 This is a portfolio project and is still in development.
 
@@ -8,11 +8,16 @@ This is a portfolio project and is still in development.
 
 ## Demo
 
-Live demo: coming soon.
+Live demo: [oneclickshop.vercel.app](https://oneclickshop.vercel.app) · Example shop: [/s/example-shop](https://oneclickshop.vercel.app/s/example-shop)
+
+Payments run in Stripe test mode: use card `4242 4242 4242 4242` with any future date and CVC. Download emails are sent with Resend's test sender, so in the demo they are only delivered to the project owner's address.
 
 ## Screenshots
 
-Coming soon.
+![Homepage](docs/screenshots/home.png)
+![Public shop page](docs/screenshots/shop.png)
+![Shop dashboard](docs/screenshots/dashboard.png)
+![Stripe test checkout](docs/screenshots/checkout.png)
 
 ## Features
 
@@ -40,9 +45,17 @@ Coming soon.
 - Stripe Checkout (test mode): hosted payment page, so card details never touch this app.
 - Resend: sends the download link to the buyer's email.
 
+## Deployment
+
+The app runs on Vercel with a Neon Postgres database, both in Frankfurt so database queries stay in the same region. Every merge to `main` deploys automatically, and pull requests get preview deployments.
+
+## Testing
+
+Unit tests cover the shop and product validation rules, price parsing and formatting, and download token hashing. Run them with `npm test`. CI runs lint, formatting, type checks, tests and a production build on every pull request.
+
 ## Getting started
 
-Requires Node 24 (see `.nvmrc`) and Docker Desktop.
+Requires Node 24 (see `.nvmrc`), Docker Desktop, and free Vercel (Blob storage), Stripe (test mode) and Resend accounts.
 
 1. `git clone https://github.com/IgnasRazanskas/oneclickshop`
 2. `cd oneclickshop`
@@ -113,6 +126,7 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 
 ## Roadmap
 
+- Product images and a page for each product
 - Stripe Connect, so payments go directly to sellers
 - Resending a download link if the email fails
 - Direct browser uploads for files over 4 MB
