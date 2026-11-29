@@ -19,8 +19,8 @@ Coming soon.
 - [x] Accounts
 - [x] Shops
 - [x] Digital products
-- [ ] Stripe checkout
-- [ ] Secure download links
+- [x] Stripe checkout (test mode)
+- [x] Secure download links
 - [ ] Premium subdomains
 
 ## Tech stack
@@ -37,6 +37,8 @@ Coming soon.
 - Jest + React Testing Library: test and check behavior the way users experience.
 - ESLint and Prettier: keep the code consistent and catch problems early.
 - GitHub Actions: runs all checks on every push and pull request, so problems are caught before they are merged.
+- Stripe Checkout (test mode): hosted payment page, so card details never touch this app.
+- Resend: sends the download link to the buyer's email.
 
 ## Getting started
 
@@ -48,10 +50,12 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 4. Copy the environment file: `cp .env.example .env.local`
 5. Generate a secret with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` and paste it as `BETTER_AUTH_SECRET` in `.env.local`
 6. Create a private Blob store in Vercel (Storage -> Blob) and paste its `BLOB_READ_WRITE_TOKEN` in `.env.local`
-7. `npm run db:up`
-8. `npm run db:migrate`
-9. `npm run dev`
-10. Open [http://localhost:3000](http://localhost:3000)
+7. Add a Stripe test secret key (`sk_test_...`) and a Resend API key to `.env.local`
+8. Forward Stripe webhooks to your machine with the Stripe CLI: `stripe listen --events checkout.session.completed --forward-to localhost:3000/api/stripe/webhook`, and paste the printed `whsec_...` as `STRIPE_WEBHOOK_SECRET`
+9. `npm run db:up`
+10. `npm run db:migrate`
+11. `npm run dev`
+12. Open [http://localhost:3000](http://localhost:3000)
 
 ## Scripts
 
@@ -103,13 +107,17 @@ Requires Node 24 (see `.nvmrc`) and Docker Desktop.
 - Prices are stored as whole cents and parsed from text without floating point math.
 - Product files are uploaded to a private Blob store (max 4 MB because of the Vercel request size limit; larger files would be uploaded directly from the browser).
 - Products are archived instead of deleted, because orders reference them.
+- Download links use a random token and only its SHA-256 hash is stored. A link expires after 7 days and works 5 times, checked and counted in one `UPDATE` so parallel clicks can't go over the limit.
+- Files are sent as attachments with `nosniff`, so an uploaded file is never rendered on the site.
+- Shops with orders can't be deleted, because orders keep a reference to the product.
 
 ## Roadmap
 
-- Premium subdomains
-- Stripe Connect
-- Custom domains
-- Caching public shop pages
+- Stripe Connect, so payments go directly to sellers
+- Resending a download link if the email fails
+- Direct browser uploads for files over 4 MB
+- Edit shop and product details
+- Premium subdomains and custom domains
 
 ## License
 
