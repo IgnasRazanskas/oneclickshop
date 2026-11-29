@@ -1,7 +1,9 @@
-import { getShopBySlug } from "@/lib/shops";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { getPublishedProducts } from "@/lib/products";
+import { formatPrice } from "@/lib/format";
+import { getShopBySlug } from "@/lib/shops";
 import styles from "./shop.module.scss";
 
 export async function generateMetadata({
@@ -27,6 +29,8 @@ export default async function ShopPage({ params }: PageProps<"/s/[slug]">) {
   const shop = await getShopBySlug(slug);
   if (!shop) notFound();
 
+  const products = await getPublishedProducts(shop.id);
+
   return (
     <main className={styles.page}>
       <header className={styles.header}>
@@ -36,7 +40,27 @@ export default async function ShopPage({ params }: PageProps<"/s/[slug]">) {
         )}
       </header>
 
-      <p className={styles.empty}>This shop has no products yet.</p>
+      {products.length === 0 ? (
+        <p className={styles.empty}>This shop has no products yet.</p>
+      ) : (
+        <ul className={styles.products}>
+          {products.map((product) => (
+            <li key={product.id} className={styles.product}>
+              <div>
+                <h2 className={styles.productName}>{product.name}</h2>
+                {product.description && (
+                  <p className={styles.productDescription}>
+                    {product.description}
+                  </p>
+                )}
+              </div>
+              <p className={styles.price}>
+                {formatPrice(product.priceCents, product.currency)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <footer className={styles.footer}>
         Made with <Link href="/">One Click Shop</Link>
