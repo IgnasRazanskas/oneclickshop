@@ -54,11 +54,16 @@ export default function ShopsList({
         <ul className={styles.list}>
           {shops.map((shop) => (
             <li key={shop.id} className={styles.item}>
-              <div className={styles.shop}>
-                <Link className={styles.shopName} href={`/s/${shop.slug}`}>
+              <div className={styles.itemBody}>
+                <Link
+                  className={styles.itemTitle}
+                  href={`/dashboard/shops/${shop.id}`}
+                >
                   {shop.name}
                 </Link>
-                <span className={styles.shopUrl}>/s/{shop.slug}</span>
+                <Link className={styles.itemMeta} href={`/s/${shop.slug}`}>
+                  /s/{shop.slug}
+                </Link>
               </div>
               <DeleteShopButton onError={setError} shop={shop} />
             </li>
