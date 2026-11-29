@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getPublishedProducts } from "@/lib/products";
 import { formatPrice } from "@/lib/format";
 import { getShopBySlug } from "@/lib/shops";
+import BuyButton from "./buy-button";
 import styles from "./shop.module.scss";
 
 export async function generateMetadata({
@@ -54,9 +55,12 @@ export default async function ShopPage({ params }: PageProps<"/s/[slug]">) {
                   </p>
                 )}
               </div>
-              <p className={styles.price}>
-                {formatPrice(product.priceCents, product.currency)}
-              </p>
+              <div className={styles.productAside}>
+                <p className={styles.price}>
+                  {formatPrice(product.priceCents, product.currency)}
+                </p>
+                <BuyButton productId={product.id} productName={product.name} />
+              </div>
             </li>
           ))}
         </ul>
