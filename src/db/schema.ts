@@ -174,6 +174,9 @@ export const order = pgTable("order", {
   status: orderStatusEnum().notNull().default("pending"),
   stripeSessionId: t.text().notNull().unique("order_stripe_session_id_unique"),
   paidAt: t.timestamp({ withTimezone: true }),
+  downloadTokenHash: t.text().unique("order_download_token_hash_unique"),
+  downloadExpiresAt: t.timestamp({ withTimezone: true }),
+  downloadCount: t.integer().notNull().default(0),
   createdAt: t.timestamp({ withTimezone: true }).notNull().defaultNow(),
   updatedAt: t
     .timestamp({ withTimezone: true })
