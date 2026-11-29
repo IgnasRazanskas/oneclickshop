@@ -1,7 +1,7 @@
 "use server";
 
 import { and, count, eq } from "drizzle-orm";
-import { shop, user } from "@/db/schema";
+import { order, product, shop, user } from "@/db/schema";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
@@ -58,6 +58,16 @@ export async function deleteShop(shopId: string) {
   const parsedShopId = z.uuid().safeParse(shopId);
 
   if (parsedShopId.error) return { error: "Invalid shop id" };
+
+  const [{ value: orderCount }] = await db
+    .select({ value: count() })
+    .from(order)
+    .innerJoin(product, eq(order.productId, product.id))
+    .where(eq(product.shopId, parsedShopId.data));
+
+  if (orderCount > 0) {
+    return { error: "Shops with orders can’t be deleted" };
+  }
 
   const result = await db
     .delete(shop)
